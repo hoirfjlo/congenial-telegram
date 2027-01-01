@@ -455,27 +455,33 @@ function makeShip3DRefined(u){
  const sphere=(x,y,z,sx,sy,sz,mat)=>{const o=add(new T.SphereGeometry(1,18,12),mat,x,y,z);o.scale.set(sx,sy,sz);return o};
  const extrude=(shape,depth,mat,z=0,bevel=.18)=>{const o=new T.Mesh(new T.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:bevel,bevelThickness:bevel*.55,curveSegments:18}),mat);o.position.z=z;o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
  const hull=new T.Shape();
- if(station){hull.moveTo(-7,-5);hull.lineTo(5,-5);hull.quadraticCurveTo(9,-4,9,0);hull.quadraticCurveTo(9,4,5,5);hull.lineTo(-7,5);hull.quadraticCurveTo(-10,0,-7,-5)}
- else if(/star destroyer|victory-class/.test(n)){hull.moveTo(12,0);hull.lineTo(5.5,-1.2);hull.lineTo(-8,-5.1);hull.quadraticCurveTo(-10,-5.2,-9,-3.5);hull.lineTo(-5,0);hull.lineTo(-9,3.5);hull.quadraticCurveTo(-10,5.2,-8,5.1);hull.lineTo(5.5,1.2);hull.closePath()}
- else if(/venator/.test(n)){hull.moveTo(12,0);hull.lineTo(6,-1.7);hull.lineTo(-8,-5.4);hull.quadraticCurveTo(-10,-5.5,-9,-3.6);hull.lineTo(-4.7,0);hull.lineTo(-9,3.6);hull.quadraticCurveTo(-10,5.5,-8,5.4);hull.lineTo(6,1.7);hull.closePath()}
- else if(/mon cal|mc80/.test(n)){hull.moveTo(10,0);hull.bezierCurveTo(8,-4.9,1,-6.2,-5,-4.8);hull.bezierCurveTo(-10,-3.4,-11,3.4,-5,4.8);hull.bezierCurveTo(1,6.2,8,4.9,10,0)}
- else if(/nebulon/.test(n)){hull.moveTo(8,-.8);hull.lineTo(5,-1.1);hull.lineTo(-7,-.8);hull.lineTo(-7,.8);hull.lineTo(5,1.1);hull.closePath()}
- else if(/cr90|corvette/.test(n)){hull.moveTo(9,0);hull.quadraticCurveTo(7,-1.5,4,-1.25);hull.lineTo(-7,-.8);hull.quadraticCurveTo(-9,0,-7,.8);hull.lineTo(4,1.25);hull.quadraticCurveTo(7,1.5,9,0)}
- else if(/providence/.test(n)){hull.moveTo(11,0);hull.quadraticCurveTo(5,-3.8,-7,-3.2);hull.lineTo(-9,-1.4);hull.lineTo(-5,0);hull.lineTo(-9,1.4);hull.lineTo(-7,3.2);hull.quadraticCurveTo(5,3.8,11,0)}
- else if(/munificent/.test(n)){hull.moveTo(10,0);hull.quadraticCurveTo(5,-4,-5,-3.2);hull.quadraticCurveTo(-9,-2.8,-7,0);hull.quadraticCurveTo(-9,2.8,-5,3.2);hull.quadraticCurveTo(5,4,10,0)}
- else if(/recusant/.test(n)){hull.moveTo(12,0);hull.lineTo(4,-.7);hull.lineTo(-8,-4.2);hull.lineTo(-6,0);hull.lineTo(-8,4.2);hull.lineTo(4,.7);hull.closePath()}
- else if(/lucrehulk/.test(n)){hull.absarc(0,0,6.4,0,Math.PI*2,false);const hole=new T.Path();hole.absarc(0,0,3.25,0,Math.PI*2,true);hull.holes.push(hole)}
- else if(fighter&&/tie/.test(n)){hull.moveTo(1.6,0);hull.lineTo(.8,-1.2);hull.lineTo(-.8,-1.2);hull.lineTo(-1.6,0);hull.lineTo(-.8,1.2);hull.lineTo(.8,1.2);hull.closePath()}
- else if(fighter&&/y-wing|bomber|hyena/.test(n)){hull.moveTo(3.8,0);hull.lineTo(2.8,-.7);hull.lineTo(-3.1,-.7);hull.lineTo(-3.8,0);hull.lineTo(-3.1,.7);hull.lineTo(2.8,.7);hull.closePath()}
- else if(fighter){hull.moveTo(4.4,0);hull.lineTo(1.4,-.55);hull.lineTo(-2.2,-2.2);hull.lineTo(-2.8,-1.9);hull.lineTo(-1.1,0);hull.lineTo(-2.8,1.9);hull.lineTo(-2.2,2.2);hull.lineTo(1.4,.55);hull.closePath()}
- else{hull.moveTo(8,0);hull.quadraticCurveTo(3,-3.6,-6,-3);hull.lineTo(-8,0);hull.lineTo(-6,3);hull.quadraticCurveTo(3,3.6,8,0)}
+ const isISD=/imperial star destroyer/.test(n),isVictory=/victory-class/.test(n),isInterdictor=/interdictor/.test(n),isVenator=/venator/.test(n),isAcclamator=/acclamator/.test(n),isMC=/mon cal|mc80/.test(n),isNeb=/nebulon/.test(n),isCR=/cr90|corvette/.test(n),isProv=/providence/.test(n),isMun=/munificent/.test(n),isRec=/recusant/.test(n),isLucre=/lucrehulk/.test(n),isX=/x-wing/.test(n),isY=/y-wing/.test(n),isA=/a-wing/.test(n),isB=/b-wing/.test(n),isTieInt=/tie interceptor/.test(n),isTieBomber=/tie bomber/.test(n),isTie=/tie/.test(n);
+ if(station){hull.moveTo(-7.8,-4.9);hull.lineTo(5.8,-5.2);hull.quadraticCurveTo(9.4,-4.6,9.4,-1.8);hull.lineTo(8.2,0);hull.lineTo(9.4,1.8);hull.quadraticCurveTo(9.4,4.6,5.8,5.2);hull.lineTo(-7.8,4.9);hull.quadraticCurveTo(-10.4,0,-7.8,-4.9)}
+ else if(isISD){hull.moveTo(13.2,0);hull.lineTo(7.1,-1.35);hull.lineTo(-8.4,-5.75);hull.quadraticCurveTo(-10.2,-6.1,-9.4,-4.25);hull.lineTo(-5.25,0);hull.lineTo(-9.4,4.25);hull.quadraticCurveTo(-10.2,6.1,-8.4,5.75);hull.lineTo(7.1,1.35);hull.closePath}
+ else if(isVictory){hull.moveTo(10.8,0);hull.lineTo(5.7,-1.8);hull.lineTo(-6.8,-5.3);hull.lineTo(-8.5,-4.8);hull.lineTo(-5.2,0);hull.lineTo(-8.5,4.8);hull.lineTo(-6.8,5.3);hull.lineTo(5.7,1.8);hull.closePath}
+ else if(isInterdictor){hull.moveTo(12.4,0);hull.lineTo(6.6,-1.3);hull.lineTo(-8.2,-5.3);hull.quadraticCurveTo(-9.8,-5.6,-9.1,-3.8);hull.lineTo(-5.1,0);hull.lineTo(-9.1,3.8);hull.quadraticCurveTo(-9.8,5.6,-8.2,5.3);hull.lineTo(6.6,1.3);hull.closePath}
+ else if(isVenator){hull.moveTo(12.7,0);hull.lineTo(8.5,-1.25);hull.lineTo(7.1,-2.65);hull.lineTo(-7.4,-5.25);hull.quadraticCurveTo(-9.4,-5.5,-8.7,-3.7);hull.lineTo(-4.9,0);hull.lineTo(-8.7,3.7);hull.quadraticCurveTo(-9.4,5.5,-7.4,5.25);hull.lineTo(7.1,2.65);hull.lineTo(8.5,1.25);hull.closePath}
+ else if(isAcclamator){hull.moveTo(10.2,0);hull.lineTo(6.1,-2.3);hull.lineTo(-5.6,-4.8);hull.quadraticCurveTo(-8,-4.9,-8.2,-2.8);hull.lineTo(-5.3,0);hull.lineTo(-8.2,2.8);hull.quadraticCurveTo(-8,4.9,-5.6,4.8);hull.lineTo(6.1,2.3);hull.closePath}
+ else if(isMC){hull.moveTo(10.8,0);hull.bezierCurveTo(9.6,-3.1,6.2,-5.2,1.7,-5.55);hull.bezierCurveTo(-3.5,-6.0,-8.7,-4.2,-10.0,-1.6);hull.bezierCurveTo(-10.7,0,-10.0,1.6,-10.0,1.6);hull.bezierCurveTo(-8.7,4.2,-3.5,6.0,1.7,5.55);hull.bezierCurveTo(6.2,5.2,9.6,3.1,10.8,0)}
+ else if(isNeb){hull.moveTo(9.6,0);hull.lineTo(6.7,-.42);hull.lineTo(-8.5,-.42);hull.lineTo(-9.4,-.2);hull.lineTo(-9.4,.2);hull.lineTo(-8.5,.42);hull.lineTo(6.7,.42);hull.closePath}
+ else if(isCR){hull.moveTo(10.2,0);hull.bezierCurveTo(9.2,-1.3,7.5,-1.55,5.1,-1.35);hull.lineTo(-7.8,-.9);hull.quadraticCurveTo(-9.6,-.55,-9.6,0);hull.quadraticCurveTo(-9.6,.55,-7.8,.9);hull.lineTo(5.1,1.35);hull.bezierCurveTo(7.5,1.55,9.2,1.3,10.2,0)}
+ else if(isProv){hull.moveTo(12.3,0);hull.bezierCurveTo(9.5,-1.7,6.6,-3.7,2.5,-3.8);hull.lineTo(-7.3,-3.1);hull.lineTo(-9.2,-1.35);hull.lineTo(-6.5,0);hull.lineTo(-9.2,1.35);hull.lineTo(-7.3,3.1);hull.lineTo(2.5,3.8);hull.bezierCurveTo(6.6,3.7,9.5,1.7,12.3,0)}
+ else if(isMun){hull.moveTo(12.2,0);hull.bezierCurveTo(8.5,-1.25,4.8,-3.1,1.1,-3.5);hull.lineTo(-7.6,-2.75);hull.quadraticCurveTo(-9.2,-2.1,-7.5,0);hull.quadraticCurveTo(-9.2,2.1,-7.6,2.75);hull.lineTo(1.1,3.5);hull.bezierCurveTo(4.8,3.1,8.5,1.25,12.2,0)}
+ else if(isRec){hull.moveTo(13.4,0);hull.lineTo(5.2,-.65);hull.lineTo(-7.9,-3.35);hull.lineTo(-6.3,-.7);hull.lineTo(-9.5,0);hull.lineTo(-6.3,.7);hull.lineTo(-7.9,3.35);hull.lineTo(5.2,.65);hull.closePath}
+ else if(isLucre){hull.absarc(0,0,7.2,0,Math.PI*2,false);const hole=new T.Path();hole.absarc(0,0,3.45,0,Math.PI*2,true);hull.holes.push(hole)}
+ else if(isTie){hull.moveTo(1.25,0);hull.lineTo(.72,-.98);hull.lineTo(-.72,-.98);hull.lineTo(-1.25,0);hull.lineTo(-.72,.98);hull.lineTo(.72,.98);hull.closePath}
+ else if(isY){hull.moveTo(4.8,0);hull.lineTo(3.7,-.48);hull.lineTo(-3.8,-.48);hull.lineTo(-4.8,-.23);hull.lineTo(-4.8,.23);hull.lineTo(-3.8,.48);hull.lineTo(3.7,.48);hull.closePath}
+ else if(isA){hull.moveTo(5.2,0);hull.lineTo(1.2,-.42);hull.lineTo(-3.8,-1.05);hull.lineTo(-4.4,-.62);hull.lineTo(-2.1,0);hull.lineTo(-4.4,.62);hull.lineTo(-3.8,1.05);hull.lineTo(1.2,.42);hull.closePath}
+ else if(isB){hull.moveTo(4.7,0);hull.lineTo(1.5,-.5);hull.lineTo(-1.1,-2.5);hull.lineTo(-2.1,-2.35);hull.lineTo(-1.25,-.45);hull.lineTo(-4.2,-.45);hull.lineTo(-4.2,.45);hull.lineTo(-1.25,.45);hull.lineTo(-2.1,2.35);hull.lineTo(-1.1,2.5);hull.lineTo(1.5,.5);hull.closePath}
+ else if(isX){hull.moveTo(4.9,0);hull.lineTo(1.4,-.48);hull.lineTo(-2.6,-2.65);hull.lineTo(-3.3,-2.35);hull.lineTo(-1.5,0);hull.lineTo(-3.3,2.35);hull.lineTo(-2.6,2.65);hull.lineTo(1.4,.48);hull.closePath}
+ else if(fighter){hull.moveTo(4.6,0);hull.lineTo(1.5,-.55);hull.lineTo(-2.4,-2.1);hull.lineTo(-3.0,-1.8);hull.lineTo(-1.2,0);hull.lineTo(-3.0,1.8);hull.lineTo(-2.4,2.1);hull.lineTo(1.5,.55);hull.closePath}
+ else{hull.moveTo(8.2,0);hull.quadraticCurveTo(5.5,-3.5,-4.8,-3.2);hull.quadraticCurveTo(-8.7,-2.7,-8.8,0);hull.quadraticCurveTo(-8.7,2.7,-4.8,3.2);hull.quadraticCurveTo(5.5,3.5,8.2,0)}
  const depth=fighter?1.05:station?2.6:3.0;
  extrude(hull,depth,hullMat,-depth*.52,fighter?.12:.28);
  if(!fighter&&!station){
   // Secondary armor deck follows each ship's own silhouette, rather than a universal rectangular slab.
-  const inset=new T.Shape();inset.moveTo(8.8,0);inset.lineTo(4.7,-.85);inset.lineTo(-6.5,-3.65);inset.quadraticCurveTo(-7.6,-3.8,-7,-2.4);inset.lineTo(-3.8,0);inset.lineTo(-7,2.4);inset.quadraticCurveTo(-7.6,3.8,-6.5,3.65);inset.lineTo(4.7,.85);inset.closePath();
-  if(/mon cal|mc80/.test(n)){inset.clear();inset.moveTo(8,0);inset.bezierCurveTo(6,-3.8,0,-4.7,-4.8,-3.5);inset.bezierCurveTo(-8,-2.4,-8,2.4,-4.8,3.5);inset.bezierCurveTo(0,4.7,6,3.8,8,0)}
-  extrude(inset,.25,upperMat,depth*.48,.2);
+  // The upper deck is a scaled copy of the exact hull outline. This prevents every ship becoming the same triangular overlay.
+  const inset=extrude(hull,.25,upperMat,depth*.48,.12);inset.scale.set(.88,.84,1);
   // Long recessed trenches, layered armor bands and service hatches.
   for(const side of [-1,1]){
    if(/venator/.test(n)){box(-.4,side*2.35,depth*.5+.17,10.8,.38,.09,darkMat);for(let q=0;q<12;q++)box(4.7-q*.83,side*2.35,depth*.5+.23,.48,.11,.045,windowMat)}
