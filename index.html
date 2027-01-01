@@ -582,11 +582,11 @@ function makeShip3DRefined(u){
   const cockpit=sphere(.85,0,.45,.7,.48,.36,windowMat);
   if(tie){
    if(isTieInt){
-    // Six swept interceptor blades, with broad panel faces and open gaps between blades.
-    for(let a=0;a<6;a++){const ang=a*Math.PI/3,sh=new T.Shape(),pts=[[.18,-.2],[1.1,-.46],[1.52,-.26],[.62,.12],[.22,.12]];sh.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)sh.lineTo(pts[k][0],pts[k][1]);sh.closePath();const blade=extrude(sh,.12,upperMat,.1,.025);blade.position.x=-.2;blade.rotation.z=ang;const rail=box(.7,0,.24,.12,.08,.08,trimMat);rail.position.x=-.2;rail.rotation.z=ang}
+    // TIE Interceptor: four separate swept dagger panels, not a six-wing star.
+    for(let a=0;a<4;a++){const ang=a*Math.PI/2,ca=Math.cos(ang),sa=Math.sin(ang),pts=[[.12,-.18],[1.15,-.42],[1.62,-.16],[.78,.13],[.2,.12]],rot=pts.map(([x,y])=>[x*ca-y*sa,x*sa+y*ca]),sh=new T.Shape();sh.moveTo(rot[0][0],rot[0][1]);for(let k=1;k<rot.length;k++)sh.lineTo(rot[k][0],rot[k][1]);sh.closePath();extrude(sh,.13,upperMat,.1,.025)}
    }else if(isTieDef){
-    // TIE Defender's six full hexagonal solar wings, each independently framed.
-    for(let a=0;a<6;a++){const ang=a*Math.PI/3,sh=new T.Shape(),pts=[[-.9,-1.4],[.9,-1.4],[1.35,-.7],[1.35,.7],[.9,1.4],[-.9,1.4],[-1.35,.7],[-1.35,-.7]];sh.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)sh.lineTo(pts[k][0],pts[k][1]);sh.closePath();const panel=extrude(sh,.11,darkMat,.08,.025);panel.position.x=-.25;panel.rotation.z=ang;const inner=box(-.25,0,.22,1.45,2.45,.035,panelMat);inner.rotation.z=ang;for(let q=-1;q<=1;q++){const rib=box(-.25+Math.cos(ang)*q*.36,Math.sin(ang)*q*.36,.27,1.3,.045,.03,trimMat);rib.rotation.z=ang}}
+    // TIE Defender: six hexagonal solar arrays spaced around the cockpit.
+    for(let a=0;a<6;a++){const ang=a*Math.PI/3,cx=-.2+Math.cos(ang)*2.45,cy=Math.sin(ang)*2.45,sh=new T.Shape(),pts=[[-.82,-1.18],[.82,-1.18],[1.25,-.62],[1.25,.62],[.82,1.18],[-.82,1.18],[-1.25,.62],[-1.25,-.62]];sh.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)sh.lineTo(pts[k][0],pts[k][1]);sh.closePath();const panel=extrude(sh,.12,darkMat,.08,.025);panel.position.set(cx,cy,.08);panel.rotation.z=ang;const inner=box(cx,cy,.22,1.25,2.05,.035,panelMat);inner.rotation.z=ang;for(let q=-1;q<=1;q++){const rx=cx-Math.sin(ang)*q*.42,ry=cy+Math.cos(ang)*q*.42,rib=box(rx,ry,.27,1.1,.045,.03,trimMat);rib.rotation.z=ang}}
    }else{
     // Standard TIE fighter: two large framed hexagonal solar panels flanking the spherical cockpit.
     for(let side of [-1,1]){const panelShape=new T.Shape();panelShape.moveTo(-.95,-1.65);panelShape.lineTo(.95,-1.65);panelShape.lineTo(1.38,-.95);panelShape.lineTo(1.38,.95);panelShape.lineTo(.95,1.65);panelShape.lineTo(-.95,1.65);panelShape.lineTo(-1.38,.95);panelShape.lineTo(-1.38,-.95);panelShape.closePath();const panel=extrude(panelShape,.12,darkMat,.03,.035);panel.position.x=-.35;panel.position.y=side*2.5;box(-.35,side*2.5,.18,1.55,2.9,.035,panelMat);for(let q=0;q<7;q++)box(-.35,side*(1.35+q*.38),.22,1.52,.045,.035,trimMat);box(-.35,side*2.5,.23,.12,3.55,.08,trimMat);box(-.35,side*2.5,.23,2.55,.1,.08,trimMat)}
