@@ -598,7 +598,52 @@ function hitHardpoint(k){if(!battle||battle.kind!=="space")return;let u=findUnit
 function callReinforcement(){if(!battle)return;if(battle.points<60){battleLog("Not enough reinforcement points (60 required).");return}let p=planets.find(x=>x.name==="Corellia");let type=(battle.reserve||[]).find(t=>usedPoints(battle.player)+unitCost(t)<=battle.cap);if(!type){battleLog("No eligible reserve unit available. Build more forces before the battle or free tactical population points.");return}if(usedPoints(battle.player)+unitCost(type)>battle.cap){battleLog("Tactical population cap reached (25 points). Destroy a deployed unit before calling this reserve.");return}battle.points-=60;battle.reserve.splice(battle.reserve.indexOf(type),1);battle.player.push(makeUnit(type,"player",15,80));battleLog("Hyperspace reinforcement arrived: "+type+".");renderBattle()}
 function capturePad(){if(!battle||battle.kind!=="ground")return;let u=findUnit(selectedUnit);if(!u||u.team!=="player"){battleLog("Select a friendly ground unit.");return}let pad=battle.pads.sort((a,b)=>dist(u,a)-dist(u,b))[0];if(dist(u,pad)>35){battleLog("Move closer to a reinforcement pad first.");return}pad.owner="player";battle.points+=50;battleLog("Reinforcement pad captured. +50 points.");renderBattle()}
 function checkBattle(){if(!battle)return;if(alive(battle.enemy)===0&&!battle.enemyCleared){battle.enemyCleared=true;battleLog("Enemy force eliminated. Victory is within reach.")}if(alive(battle.player)===0&&!battle.playerCleared){battle.playerCleared=true;battleLog("All friendly units lost. Retreat is advised.")}}
-function resolveBattle(){if(!battle)return;if(battle.kind==="space"&&alive(battle.enemy)>0&&alive(battle.player)>0){if(battle.enemy.some(u=>u.alive&&u.type==="Interdictor"&&(!u.hardpoints||u.hardpoints.Engines))){battleLog("Retreat blocked by an active Interdictor gravity well. Destroy it or disable its engines before withdrawing.");return}if(window.battleTimer)clearInterval(window.battleTimer);let homeP=planets.find(x=>x.name===home);homeP.fleet=battle.player.filter(u=>u.alive&&u.type!=="Station").map(u=>u.type);log("Fleet withdrew from "+battle.world+" and returned to "+homeP.name+".");battle=null;selectedUnit=null;render();showTab("map");return}if(window.battleTimer)clearInterval(window.battleTimer);let won=alive(battle.enemy)===0;let p=planets.find(x=>x.name===battle.world);let survivor=battle.player.filter(u=>u.alive&&u.type!=="Station").map(u=>u.type);if(battle.kind==="space"){if(battle.defending){p.fleet=survivor;if(won)log("Enemy attack repelled at "+p.name+".")}else{let homeP=planets.find(x=>x.name===home);homeP.fleet=survivor;if(won){p.fleet=[];log("Space superiority achieved at "+p.name+".");startBattle(p.name,"ground");return}}}else{p.army=won?survivor: p.army.filter((x,i)=>i<Math.max(0,p.army.length-survivor.length));if(won&&!battle.defending){p.owner="player";p.fleet=[];log(p.name+" captured! Planetary control transferred.");showTab("map");selected=p.name}else log("Ground assault at "+p.name+" ended without conquest.")}battle=null;selectedUnit=null;render();showTab("map");if(planets.every(x=>x.owner==="player"))showModal("GALACTIC VICTORY","Every hostile world has joined your alliance. The campaign is won.");}
+function resolveBattle(){
+ if(!battle)return;
+ const current=battle;
+ const enemyAlive=alive(current.enemy),playerAlive=alive(current.player);
+ // A live space engagement can be withdrawn from, but an Interdictor blocks retreat.
+ if(current.kind==="space"&&enemyAlive>0&&playerAlive>0){
+  if(current.enemy.some(u=>u.alive&&u.type==="Interdictor"&&(!u.hardpoints||u.hardpoints.Engines))){battleLog("Retreat blocked by an active Interdictor gravity well. Destroy it or disable its engines before withdrawing.");return}
+  if(window.battleTimer)clearInterval(window.battleTimer);
+  const homeP=planets.find(x=>x.name===home);
+  if(homeP)homeP.fleet=current.player.filter(u=>u.alive&&u.type!=="Station").map(u=>u.type);
+  log("Fleet withdrew from "+current.world+" and returned to "+home+".");
+  battle=null;selectedUnit=null;render();showTab("map");return;
+ }
+ if(window.battleTimer)clearInterval(window.battleTimer);
+ const won=enemyAlive===0,p=planets.find(x=>x.name===current.world);
+ if(!p){battle=null;selectedUnit=null;render();showTab("map");log("Battle ended, but its planet could not be found. Your campaign state was preserved.");return}
+ const survivor=current.player.filter(u=>u.alive&&u.type!=="Station").map(u=>u.type);
+ if(current.kind==="space"){
+  if(current.defending){
+   p.fleet=survivor;
+   if(won)log("Enemy attack repelled at "+p.name+".");
+  }else{
+   const homeP=planets.find(x=>x.name===home);
+   if(homeP)homeP.fleet=survivor;
+   if(won){
+    p.fleet=[];
+    log("Space superiority achieved at "+p.name+".");
+    const groundArmy=homeP?.army||[];
+    if(groundArmy.length){
+     battle=null;selectedUnit=null;
+     startBattle(p.name,"ground");
+     return;
+    }
+    battle=null;selectedUnit=null;render();showTab("map");
+    log("No ground army is available from "+home+". Recruit ground forces before attempting to capture "+p.name+". Your surviving fleet has been preserved.");
+    return;
+   }
+  }
+ }else{
+  p.army=won?survivor:p.army.filter((x,i)=>i<Math.max(0,p.army.length-survivor.length));
+  if(won&&!current.defending){p.owner="player";p.fleet=[];log(p.name+" captured! Planetary control transferred.");selected=p.name;}
+  else log("Ground assault at "+p.name+" ended without conquest.");
+ }
+ battle=null;selectedUnit=null;render();showTab("map");
+ if(planets.every(x=>x.owner==="player"))showModal("GALACTIC VICTORY","Every hostile world has joined your alliance. The campaign is won.");
+}
 function togglePause(){paused=!paused;$("pauseBtn").textContent=paused?"Resume":"Pause"}function battleSpeed(){speed=speed===1?2:speed===2?3:1;let b=document.querySelector("#pauseBtn").nextElementSibling;b.textContent="Speed: "+speed+"×";if(battle)startBattleLoop()}
 function showModal(t,s){$("modalTitle").textContent=t;$("modalText").textContent=s;$("modal").classList.remove("hidden")}function closeModal(){$("modal").classList.add("hidden")}
 function saveGame(){localStorage.setItem("galacticConquestSave",JSON.stringify({planets,credits,turn,research,tech,selected,logs,prod,home,campaignEra}));showModal("Campaign saved","Your campaign has been saved in this browser.")}function loadGame(){let s=localStorage.getItem("galacticConquestSave");if(!s){showModal("No save found","Start a campaign and save your progress first.");return}let d=JSON.parse(s);({planets,credits,turn,research,tech,selected,logs,prod,home}=d);campaignEra=d.campaignEra==="clonewars"?"clonewars":"gcw";$("eraSelect").value=campaignEra;document.querySelector(".top .sub").textContent=campaignEra==="clonewars"?"Clone Wars · Galactic Republic vs Separatist Alliance":"Galactic Civil War · Rebel Alliance vs Galactic Empire";render();showModal("Campaign loaded","Your saved campaign has been restored.")} 
