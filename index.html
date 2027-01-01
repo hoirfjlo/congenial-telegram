@@ -447,7 +447,25 @@ function makeGroundSoldier3D(u){
  const division=/501st/i.test(u.type)?'501st':/104th/i.test(u.type)?'104th':/212th/i.test(u.type)?'212th':/327th/i.test(u.type)?'327th':/ARC Trooper/i.test(u.type)?'ARC':/Commando/i.test(u.type)?'Commando':'line';const divisionColor=({'501st':0x245bb5,'104th':0x68717a,'212th':0xd87527,'327th':0xd8bd39,ARC:0x253f69,Commando:0x586b63})[division]||0x315d9a;const main=enemy?(droid?0x7e9b70:imperial?0xe7e9e6:0x4c5056):(clone?0xe7edf3:rebel?0x6b8b75:0x3976a5),dark=0x202a32,metal=0x9aa8b2;
  const mat=new T.MeshStandardMaterial({color:main,metalness:droid?.68:.28,roughness:.48}),trim=new T.MeshStandardMaterial({color:dark,metalness:.58,roughness:.38}),visor=new T.MeshStandardMaterial({color:imperial||clone?0x101820:enemy?0xe1a75a:0x4dd6ef,emissive:imperial||clone?0x03070a:0x173a46,emissiveIntensity:.8}),divisionMat=new T.MeshStandardMaterial({color:divisionColor,metalness:.32,roughness:.42});
  const add=(geo,m,x,y,z)=>{let o=new T.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};
- if(heavy){const walker=/at-|walker/i.test(u.type),hull=add(new T.BoxGeometry(walker?2.5:2.4,walker?1.25:1.35,.9),mat,0,0,.9);hull.rotation.z=.08;const glacis=add(new T.BoxGeometry(2.12,1.12,.18),trim,.08,-.02,1.34);glacis.rotation.z=.08;add(new T.BoxGeometry(.9,.72,.48),mat,.1,0,1.55);for(let side of [-1,1]){const track=add(new T.BoxGeometry(2.15,.28,.55),trim,-.02,side*.72,.43);for(let q=0;q<6;q++){const wheel=add(new T.CylinderGeometry(.17,.17,.12,12),metal,-.86+q*.34,side*.9,.4);wheel.rotation.x=Math.PI/2;add(new T.CylinderGeometry(.07,.07,.14,10),dark,wheel.position.x,side*.98,.4).rotation.x=Math.PI/2}for(let q=0;q<4;q++)add(new T.BoxGeometry(.38,.035,.035),metal,-.72+q*.46,side*.87,.66)}if(walker){for(let side of [-1,1]){let hip=add(new T.SphereGeometry(.22,10,8),trim,-.25,side*.48,.25);let leg=add(new T.BoxGeometry(.24,.3,1.1),trim,-.25,side*.48,.2);leg.rotation.y=.16;const foot=add(new T.BoxGeometry(.52,.48,.22),mat,-.2,side*.48,-.32);foot.rotation.y=.12;add(new T.BoxGeometry(.35,.65,.25),mat,-.2,side*.48,-.32);add(new T.BoxGeometry(.18,.22,.12),metal,-.08,side*.48,.7)}}else{const turret=add(new T.CylinderGeometry(.4,.48,.28,12),trim,.1,0,1.65);add(new T.BoxGeometry(.78,.62,.42),mat,.2,0,1.88);let gun=add(new T.CylinderGeometry(.08,.1,1.45,10),dark,.75,0,1.95);gun.rotation.z=Math.PI/2;for(let side of [-1,1]){add(new T.SphereGeometry(.11,8,6),visor,.15,side*.31,1.98);add(new T.BoxGeometry(.28,.1,.12),trim,-.55,side*.48,1.25)}}for(let side of [-1,1]){add(new T.BoxGeometry(.32,.18,.12),metal,-.75,side*.56,1.12);add(new T.BoxGeometry(.18,.1,.08),visor,-.78,side*.64,1.15)}return {group:g,kind:'vehicle',phase:Math.random()*6,team:u.team};}
+ if(heavy){const walker=/at-|walker/i.test(u.type),hull=add(new T.BoxGeometry(walker?2.5:2.4,walker?1.25:1.35,.9),mat,0,0,.9);hull.rotation.z=.08;const glacis=add(new T.BoxGeometry(2.12,1.12,.18),trim,.08,-.02,1.34);glacis.rotation.z=.08;add(new T.BoxGeometry(.9,.72,.48),mat,.1,0,1.55);for(let side of [-1,1]){const track=add(new T.BoxGeometry(2.15,.28,.55),trim,-.02,side*.72,.43);for(let q=0;q<6;q++){const wheel=add(new T.CylinderGeometry(.17,.17,.12,12),metal,-.86+q*.34,side*.9,.4);wheel.rotation.x=Math.PI/2;add(new T.CylinderGeometry(.07,.07,.14,10),dark,wheel.position.x,side*.98,.4).rotation.x=Math.PI/2}for(let q=0;q<4;q++)add(new T.BoxGeometry(.38,.035,.035),metal,-.72+q*.46,side*.87,.66)}if(walker){for(let side of [-1,1]){let hip=add(new T.SphereGeometry(.22,10,8),trim,-.25,side*.48,.25);let leg=add(new T.BoxGeometry(.24,.3,1.1),trim,-.25,side*.48,.2);leg.rotation.y=.16;const foot=add(new T.BoxGeometry(.52,.48,.22),mat,-.2,side*.48,-.32);foot.rotation.y=.12;add(new T.BoxGeometry(.35,.65,.25),mat,-.2,side*.48,-.32);add(new T.BoxGeometry(.18,.22,.12),metal,-.08,side*.48,.7)}}else{const turret=add(new T.CylinderGeometry(.4,.48,.28,12),trim,.1,0,1.65);add(new T.BoxGeometry(.78,.62,.42),mat,.2,0,1.88);let gun=add(new T.CylinderGeometry(.08,.1,1.45,10),dark,.75,0,1.95);gun.rotation.z=Math.PI/2;for(let side of [-1,1]){add(new T.SphereGeometry(.11,8,6),visor,.15,side*.31,1.98);add(new T.BoxGeometry(.28,.1,.12),trim,-.55,side*.48,1.25)}}for(let side of [-1,1]){add(new T.BoxGeometry(.32,.18,.12),metal,-.75,side*.56,1.12);add(new T.BoxGeometry(.18,.1,.08),visor,-.78,side*.64,1.15)}// Vehicle detailing: recognizable track assemblies, access panels, optics and layered armor.
+ for(let side of [-1,1]){
+  for(let q=0;q<8;q++){const x=-.92+q*.26,roller=add(new T.CylinderGeometry(.105,.105,.16,12),q%2?metal:trim,x,side*.91,.39);roller.rotation.x=Math.PI/2;add(new T.BoxGeometry(.18,.045,.035),metal,x,side*.88,.68)}
+  for(let q=0;q<5;q++){const x=-.82+q*.4;add(new T.BoxGeometry(.31,.055,.045),metal,x,side*.87,.73)}
+  add(new T.BoxGeometry(.34,.18,.13),trim,-.72,side*.58,1.02);
+  add(new T.BoxGeometry(.22,.12,.08),visor,-.76,side*.69,1.06);
+ }
+ if(!walker){
+  const mantlet=add(new T.SphereGeometry(.2,10,8),trim,.63,0,1.94);mantlet.scale.set(1.3,.9,.9);
+  const sleeve=add(new T.CylinderGeometry(.115,.14,.34,10),metal,.78,0,1.95);sleeve.rotation.z=Math.PI/2;
+  for(let q=0;q<3;q++){const band=add(new T.TorusGeometry(.12,.025,6,12),trim,.9+q*.15,0,1.95);band.rotation.y=Math.PI/2}
+  add(new T.BoxGeometry(.24,.09,.08),visor,.35,-.3,2.05);
+  add(new T.CylinderGeometry(.035,.035,.55,7),dark,.66,-.2,1.9).rotation.z=Math.PI/2;
+ }else{
+  add(new T.BoxGeometry(.42,.22,.18),trim,.88,0,1.53);
+  for(let side of [-1,1]){add(new T.SphereGeometry(.075,8,6),visor,1.08,side*.12,1.57);const piston=add(new T.CylinderGeometry(.045,.055,.62,8),metal,-.18,side*.58,.05);piston.rotation.y=.18;add(new T.BoxGeometry(.28,.36,.12),trim,-.2,side*.48,-.02)}
+ }
+ for(let q=0;q<12;q++){const x=-.88+(q%6)*.34,y=(q<6?-1:1)*.57;add(new T.BoxGeometry(.22,.08,.045),q%3===0?visor:metal,x,y,1.2)}
+ return {group:g,kind:'vehicle',phase:Math.random()*6,team:u.team};}
  const torso=add(new T.BoxGeometry(.58,.34,.8),mat,0,0,1.05);torso.rotation.y=.03;add(new T.BoxGeometry(.68,.39,.18),trim,0,0,1.42);if(clone){add(new T.BoxGeometry(.22,.4,.18),divisionMat,0,-.205,1.12);for(const side of [-1,1]){const pauldron=add(new T.BoxGeometry(.28,.32,.2),divisionMat,0,side*.43,1.39);pauldron.rotation.x=side*.12}}
  const head=add(new T.SphereGeometry(.29,12,10),mat,0,0,1.68);head.scale.set(1,.9,.9);
  if(droid){add(new T.BoxGeometry(.38,.06,.08),visor,.05,-.26,1.7);add(new T.CylinderGeometry(.055,.055,.5,7),trim,-.29,0,1.16)}else{const helmet=add(new T.SphereGeometry(.32,12,8,0,Math.PI*2,0,Math.PI*.62),mat,0,0,1.79);helmet.scale.set(1.1,1,.8);add(new T.BoxGeometry(.35,.035,.06),visor,0,-.285,1.72);add(new T.BoxGeometry(.2,.04,.1),trim,0,-.28,1.54);if(clone){const brow=add(new T.BoxGeometry(.48,.045,.075),divisionMat,0,-.286,1.91);brow.rotation.z=division==='501st'?.04:division==='104th'?-.05:0;add(new T.BoxGeometry(.12,.045,.12),divisionMat,-.23,-.2,1.53);add(new T.BoxGeometry(.12,.045,.12),divisionMat,.23,-.2,1.53);if(division==='ARC'||division==='Commando'){const crest=add(new T.BoxGeometry(.12,.18,.38),divisionMat,0,.02,2.04);crest.rotation.x=.15;add(new T.BoxGeometry(.44,.06,.08),divisionMat,0,-.29,1.82)} }else if(imperial){add(new T.BoxGeometry(.3,.06,.1),trim,0,-.28,1.5)}}
@@ -473,6 +491,56 @@ function makeGroundSoldier3D(u){
  if(!droid){const pack=add(new T.BoxGeometry(.38,.28,.46),trim,-.39,.12,1.15);pack.rotation.y=.12;for(let side of [-1,1]){add(new T.BoxGeometry(.1,.13,.28),divisionMat,-.42,side*.12,1.13);add(new T.CylinderGeometry(.045,.045,.22,8),metal,-.59,side*.12,1.18)}}
  const rifle=add(new T.BoxGeometry(.12,.12,.95),trim,.22,-.48,1.17);rifle.rotation.x=.16;const muzzle=add(new T.SphereGeometry(.075,8,6),new T.MeshBasicMaterial({color:divisionColor,transparent:true,opacity:.0}),.22,-.48,1.65);add(new T.BoxGeometry(.18,.2,.18),trim,.2,-.48,.82);
  if(!droid){const pack=add(new T.BoxGeometry(.36,.25,.42),trim,-.38,.12,1.15);pack.rotation.y=.12}
+ // Infantry finish pass: sculpted armor edges, straps, survival kit and weapon furniture.
+ const collar=add(new T.BoxGeometry(.38,.32,.13),clone?divisionMat:trim,0,-.18,1.49);
+ add(new T.BoxGeometry(.44,.06,.055),metal,0,-.255,1.48);
+ for(let q=0;q<4;q++){const rib=add(new T.BoxGeometry(.36,.045,.035),trim,-.02,-.24,.99+q*.075);rib.rotation.z=(q-1.5)*.015}
+ for(let side of [-1,1]){
+  const strap=add(new T.BoxGeometry(.075,.06,.65),trim,-.18,side*.255,1.17);strap.rotation.y=side*.18;
+  add(new T.BoxGeometry(.13,.13,.12),metal,-.28,side*.29,1.03);
+  add(new T.BoxGeometry(.12,.08,.14),divisionMat,.02,side*.49,1.38);
+  add(new T.SphereGeometry(.14,9,7),trim,.1,side*.16,.34);
+  add(new T.BoxGeometry(.25,.28,.09),metal,.17,side*.16,.09);
+  add(new T.BoxGeometry(.3,.22,.12),mat,.23,side*.16,-.055);
+  const can=add(new T.CylinderGeometry(.055,.055,.18,8),metal,-.25,side*.31,.82);can.rotation.x=Math.PI/2;
+  add(new T.BoxGeometry(.15,.2,.08),trim,-.08,side*.28,.56);
+  add(new T.BoxGeometry(.11,.12,.04),divisionMat,-.08,side*.33,.56);
+ }
+ for(let side of [-1,1]){
+  const ear=add(new T.CylinderGeometry(.105,.105,.075,12),trim,-.02,side*.31,1.76);ear.rotation.x=Math.PI/2;
+  add(new T.CylinderGeometry(.055,.055,.085,10),metal,-.02,side*.36,1.76).rotation.x=Math.PI/2;
+  if(clone||imperial)add(new T.BoxGeometry(.1,.045,.13),trim,.13,side*.275,1.62);
+ }
+ if(clone){
+  add(new T.BoxGeometry(.12,.045,.2),divisionMat,-.22,-.26,1.82);
+  if(division==='104th'||division==='ARC'||division==='Commando'){const aerial=add(new T.CylinderGeometry(.018,.018,.48,6),metal,-.3,.2,2.05);aerial.rotation.x=.22}
+  if(division==='Commando'){add(new T.BoxGeometry(.44,.12,.1),trim,0,-.29,1.88);for(let q=0;q<3;q++)add(new T.BoxGeometry(.07,.08,.04),divisionMat,-.14+q*.14,-.35,1.88)}
+ }else if(imperial){
+  add(new T.BoxGeometry(.2,.1,.09),trim,-.24,0,1.86);
+  for(let side of [-1,1])add(new T.BoxGeometry(.07,.11,.05),metal,-.22,side*.12,1.86);
+ }else if(rebel){
+  const scarf=add(new T.TorusGeometry(.23,.055,6,16),divisionMat,0,0,1.48);scarf.scale.set(1,.8,1);
+  add(new T.BoxGeometry(.32,.08,.08),trim,-.2,0,1.79);
+ }
+ if(!droid){
+  add(new T.BoxGeometry(.42,.32,.5),mat,-.4,.13,1.18);
+  add(new T.BoxGeometry(.34,.05,.38),metal,-.43,-.04,1.19);
+  for(let side of [-1,1]){add(new T.CylinderGeometry(.055,.055,.3,8),trim,-.58,side*.2,1.18);add(new T.BoxGeometry(.1,.12,.25),divisionMat,-.39,side*.3,1.2)}
+  const aerial=add(new T.CylinderGeometry(.012,.018,.38,6),metal,-.5,.23,1.53);aerial.rotation.x=.16;
+ }else{
+  for(let side of [-1,1]){add(new T.SphereGeometry(.12,10,8),metal,-.05,side*.43,1.15);add(new T.CylinderGeometry(.045,.045,.34,8),trim,-.2,side*.48,1.2)}
+  add(new T.BoxGeometry(.22,.12,.12),visor,-.2,-.24,1.48);
+ }
+ // Blaster rifle: stock, receiver, heat vents, top rail, scope, trigger guard, grip and muzzle.
+ add(new T.BoxGeometry(.18,.15,.42),mat,.2,-.49,1.19);
+ add(new T.BoxGeometry(.13,.1,.28),metal,.25,-.49,1.25);
+ add(new T.BoxGeometry(.045,.07,.42),metal,.22,-.49,1.27);
+ for(let q=0;q<5;q++)add(new T.BoxGeometry(.035,.13,.045),divisionMat,.18,-.55,1.08+q*.12);
+ const scope=add(new T.CylinderGeometry(.045,.045,.22,8),trim,.2,-.49,1.31);scope.rotation.z=Math.PI/2;
+ add(new T.BoxGeometry(.11,.1,.22),trim,.12,-.49,.96);
+ const barrel=add(new T.CylinderGeometry(.045,.055,.3,8),metal,.22,-.49,1.62);barrel.rotation.x=Math.PI/2;
+ add(new T.TorusGeometry(.06,.018,6,10),trim,.22,-.49,1.75);
+ add(new T.BoxGeometry(.13,.035,.16),trim,.2,-.49,1.0);
  return {group:g,kind:'soldier',phase:Math.random()*6,team:u.team,limbs,weapon:rifle,muzzle,division};
 }
 function updateGroundBattle3D(){if(!battle||battle.kind!=='ground'||!window.THREE)return;const field=$('battlefield');if(battle3d&&battle3d.mode!=='ground'){battle3d.renderer.dispose();battle3d.renderer.domElement.remove();battle3d=null}initBattle3D(field);if(!battle3d||battle3d.field!==field)return;battle3d.mode='ground';battle3d.stars.visible=false;if(!battle3d.ground){const T=window.THREE;const floor=new T.Mesh(new T.PlaneGeometry(190,110),new T.MeshStandardMaterial({color:0x59624a,roughness:1}));floor.position.z=-1.4;battle3d.scene.add(floor);for(let i=0;i<85;i++){let rock=new T.Mesh(new T.DodecahedronGeometry(.3+Math.random()*.8,0),new T.MeshStandardMaterial({color:[0x4b4b3b,0x6d654e,0x35463a][i%3],roughness:1}));rock.position.set((Math.random()-.5)*145,(Math.random()-.5)*75,-.8);rock.scale.z=.35;battle3d.scene.add(rock)}battle3d.ground=true;battle3d.scene.fog=new T.FogExp2(0x59624a,.004)}const live=[...battle.player,...battle.enemy,...battle.neutral].filter(u=>u.alive),keep=new Set(live.map(u=>u.id));for(const [id,m] of battle3d.models){if(!keep.has(id)){battle3d.shipGroup.remove(m.group);m.group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});battle3d.models.delete(id)}}for(const u of live){let m=battle3d.models.get(u.id);if(!m){m=makeGroundSoldier3D(u);m.targetX=(u.x-50)*1.52;m.targetY=(50-u.y)*.88;m.baseZ=0;m.group.position.set(m.targetX,m.targetY,0);battle3d.models.set(u.id,m);battle3d.shipGroup.add(m.group)}m.targetX=(u.x-50)*1.52;m.targetY=(50-u.y)*.88;m.group.rotation.z=-(u.facing||0)*Math.PI/180;m.group.scale.setScalar(selectedUnit===u.id?1.12:1);m.selected=selectedUnit===u.id}}
