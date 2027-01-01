@@ -592,16 +592,61 @@ function makeShip3DRefined(u){
    else sphere(-.05,0,.12,.82,.82,.76,panelMat);
    sphere(.72,0,.35,.58,.48,.4,windowMat);
    if(isTieInt){for(let side of [-1,1])for(let q=0;q<2;q++){const blade=box(-.35+q*.58,side*(1.35+q*.3),.25,.12,1.0,.07,trimMat);blade.rotation.z=side*.12}}
+  }else if(/arc-170/.test(n)){
+   // ARC-170: broad three-surface fighter with paired outboard engines and a rear gunner station.
+   for(let side of [-1,1]){
+    const wing=box(-.85,side*1.55,.12,.38,3.05,.16,upperMat);wing.rotation.z=side*.17;
+    const stripe=box(-.82,side*1.55,.22,.08,2.72,.04,accentMat);stripe.rotation.z=wing.rotation.z;
+    const engine=cyl(-2.05,side*1.55,.08,.23,.32,1.75,darkMat);engine.rotation.z=Math.PI/2;sphere(-2.98,side*1.55,.08,.24,.24,.24,engineMat);
+    const cannon=cyl(1.85,side*2.25,.2,.06,.08,.95,trimMat);cannon.rotation.z=Math.PI/2;
+   }
+   const dorsal=box(-1.45,0,.5,.55,.62,.28,panelMat);const rearGun=cyl(-2.0,0,.68,.055,.07,.75,trimMat);rearGun.rotation.z=Math.PI/2;
+  }else if(isA){
+   // A-wing: compact needle fuselage, sharply swept delta wings and twin long engine pods.
+   for(let side of [-1,1]){
+    const wingShape=new T.Shape();wingShape.moveTo(1.8,0);wingShape.lineTo(-1.8,side*1.55);wingShape.lineTo(-2.6,side*1.42);wingShape.lineTo(-.85,0);wingShape.closePath();extrude(wingShape,.16,upperMat,.08,.035);
+    const stripe=box(-1.2,side*.85,.27,.08,1.45,.04,accentMat);stripe.rotation.z=side*.42;
+    const engine=cyl(-2.15,side*.35,.1,.19,.23,1.4,darkMat);engine.rotation.z=Math.PI/2;sphere(-2.9,side*.35,.1,.2,.2,.2,engineMat);
+    const laser=cyl(2.1,side*.25,.22,.045,.06,.95,trimMat);laser.rotation.z=Math.PI/2;
+   }
+  }else if(isB){
+   // B-wing: central cockpit pod and asymmetric cross-shaped rotating wing assembly.
+   const cockpitPod=sphere(.7,0,.34,.95,.52,.55,upperMat);cockpitPod.rotation.z=-.12;
+   const spar=box(-1.25,0,.22,.42,4.9,.22,darkMat);spar.rotation.z=.08;
+   for(let side of [-1,1]){
+    const wing=box(-1.05,side*1.7,.12,.36,3.3,.18,upperMat);wing.rotation.z=side*.16;
+    const tip=box(-1.45,side*3.0,.12,.42,.85,.18,accentMat);tip.rotation.z=side*.2;
+    const cannon=cyl(2.0,side*.38,.2,.055,.075,1.05,trimMat);cannon.rotation.z=Math.PI/2;
+   }
+   const gyrostab=box(-.5,0,.42,.18,3.8,.12,panelMat);gyrostab.rotation.z=Math.PI/2;
   }else if(xwing){
-   // Four independent S-foils with articulated roots and four laser cannons.
-   for(let side of [-1,1])for(let layer of [-1,1]){const wing=box(-.7,side*1.55,layer*.28,.32,3.0,.16,upperMat);wing.rotation.z=side*.24*layer;const stripe=box(-.68,side*1.55,layer*.37,.08,2.65,.035,accentMat);stripe.rotation.z=wing.rotation.z;const cannon=cyl(1.5,side*2.55,layer*.28,.085,.1,1.25,trimMat);cannon.rotation.z=Math.PI/2;sphere(2.12,side*2.55,layer*.28,.1,.1,.1,engineMat)}
+   // X-wing: four swept S-foils arranged as a true X in plan view, each with its own laser cannon.
+   for(let side of [-1,1])for(let layer of [-1,1]){
+    const wingShape=new T.Shape();wingShape.moveTo(.75,side*.55);wingShape.lineTo(-2.45,side*2.45);wingShape.lineTo(-3.05,side*2.28);wingShape.lineTo(-1.25,side*.35);wingShape.closePath();const wing=extrude(wingShape,.14,upperMat,layer*.28,.035);
+    const stripe=box(-1.8,side*1.4,layer*.39,.09,1.95,.04,accentMat);stripe.rotation.z=side*.48;
+    const cannon=cyl(1.55,side*2.5,layer*.28,.075,.1,1.15,trimMat);cannon.rotation.z=Math.PI/2;sphere(2.1,side*2.5,layer*.28,.1,.1,.1,engineMat);
+   }
    cyl(-2.0,0,.05,.34,.4,1.5,darkMat).rotation.z=Math.PI/2;
+  }else if(/hyena/.test(n)){
+   // Hyena bomber droid: broad armored centerline, heavy paired engine pods and underwing ordnance.
+   box(-.45,0,.12,2.8,1.25,.52,panelMat);
+   for(let side of [-1,1]){const pod=cyl(-2.05,side*1.35,.05,.38,.48,2.15,darkMat);pod.rotation.z=Math.PI/2;sphere(-3.2,side*1.35,.05,.4,.4,.4,engineMat);const rack=box(.1,side*1.35,.05,.65,.35,.28,upperMat);for(let q=0;q<3;q++)cyl(.55-q*.3,side*1.35,.2,.07,.07,.48,trimMat).rotation.z=Math.PI/2}
   }else if(ywing){
-   for(let side of [-1,1]){const boom=box(-.65,side*1.35,.02,.28,3.0,.26,upperMat);boom.rotation.z=side*.04;const engine=cyl(-2.2,side*1.35,.02,.28,.42,2.2,darkMat);engine.rotation.z=Math.PI/2;sphere(-3.35,side*1.35,.02,.32,.32,.32,engineMat);cyl(1.45,side*.75,.1,.07,.09,.85,trimMat).rotation.z=Math.PI/2}
+   // Y-wing: exposed engine nacelles, narrow connecting booms and open skeletal aft structure.
+   for(let side of [-1,1]){const boom=box(-.65,side*1.35,.02,.25,3.3,.22,trimMat);boom.rotation.z=side*.025;const engine=cyl(-2.25,side*1.35,.02,.29,.42,2.25,darkMat);engine.rotation.z=Math.PI/2;sphere(-3.42,side*1.35,.02,.32,.32,.32,engineMat);cyl(1.55,side*.75,.1,.07,.09,.95,trimMat).rotation.z=Math.PI/2;box(-.1,side*1.35,.24,.3,1.15,.18,upperMat)}
    box(-.3,0,.1,2.6,.7,.32,upperMat);
-  }else if(vulture){
-   for(let side of [-1,1]){const wing=box(-.6,side*1.2,.1,.22,2.4,.16,panelMat);wing.rotation.z=side*.22;const blade=box(-1.1,side*2.0,.1,.18,1.1,.12,accentMat);blade.rotation.z=side*.35}
-   sphere(-.3,0,.3,.48,.48,.45,windowMat);
+  }else if(/tri-fighter/.test(n)){
+   // Tri-fighter: three radial curved blade wings around a compact droid cockpit.
+   sphere(.05,0,.3,.72,.68,.56,panelMat);
+   for(let q=0;q<3;q++){const ang=q*Math.PI*2/3-Math.PI/2,wing=box(-.8,0,.1,.34,3.35,.18,panelMat);wing.position.x=-.8+Math.cos(ang)*1.0;wing.position.y=Math.sin(ang)*1.0;wing.rotation.z=ang+Math.PI/2;const blade=box(-1.7,0,.12,.2,1.25,.12,accentMat);blade.position.x=-.8+Math.cos(ang)*2.25;blade.position.y=Math.sin(ang)*2.25;blade.rotation.z=ang+Math.PI/2}
+   for(let q=0;q<3;q++){const gun=cyl(1.1,0,.15,.06,.08,.65,trimMat);gun.rotation.z=Math.PI/2;gun.position.y=(q-1)*.25}
+  }else if(/vulture/.test(n)){
+   // Vulture droid: swept folding wings with articulated tips and a compact central droid body.
+   sphere(-.1,0,.28,.78,.58,.5,panelMat);
+   for(let side of [-1,1]){const wing=box(-.8,side*1.35,.1,.28,2.55,.16,panelMat);wing.rotation.z=side*.28;const blade=box(-1.45,side*2.25,.12,.2,1.25,.12,accentMat);blade.rotation.z=side*.36;const cannon=cyl(1.65,side*.5,.2,.055,.07,.8,trimMat);cannon.rotation.z=Math.PI/2}
+  }else if(/v-wing/.test(n)){
+   // V-wing: compact delta interceptor with swept stabilizers and twin aft ion engines.
+   for(let side of [-1,1]){const wingShape=new T.Shape();wingShape.moveTo(1.9,0);wingShape.lineTo(-1.9,side*1.55);wingShape.lineTo(-2.4,side*1.35);wingShape.lineTo(-.6,0);wingShape.closePath();extrude(wingShape,.14,upperMat,.08,.03);const engine=cyl(-2.1,side*.48,.08,.2,.27,1.45,darkMat);engine.rotation.z=Math.PI/2;sphere(-2.85,side*.48,.08,.22,.22,.22,engineMat)}
   }else{
    for(let side of [-1,1]){const wing=box(-.8,side*1.7,.05,.3,2.6,.14,upperMat);wing.rotation.z=side*.22;const engine=cyl(-2.0,side*1.55,.05,.25,.34,1.4,darkMat);engine.rotation.z=Math.PI/2;sphere(-2.75,side*1.55,.05,.25,.25,.25,engineMat);const gun=cyl(2.0,side*1.8,.15,.055,.07,.9,trimMat);gun.rotation.z=Math.PI/2}
   }
